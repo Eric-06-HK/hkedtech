@@ -218,3 +218,10 @@ src/*/api_keys/*.json
 *.tfstate 
 # Local LangGraph server checkpoints
 .langgraph_api/
+
+# Local Neo4j instance and data
+.local/
+
+# Pre-change backups kept locally, not committed
+/backups/
+

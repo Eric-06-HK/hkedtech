@@ -1,0 +1,115 @@
+{
+  "graph": {
+    "question": {
+      "id": "q-ft-1-remainder",
+      "text": "Find the remainder when f(x) = x^3 - 2x^2 + 3x - 1 is divided by (x - 2).",
+      "language": "auto",
+      "question_type": "Factor Theorem application"
+    },
+    "nodes": [
+      {
+        "id": "q-ft-1-remainder",
+        "kind": "Question",
+        "label": "Find the remainder when f(x) = x^3 - 2x^2 + 3x - 1 is divided by (x - 2).",
+        "text": "Find the remainder when f(x) = x^3 - 2x^2 + 3x - 1 is divided by (x - 2).",
+        "in_question": true
+      },
+      {
+        "id": "kn-remainder-theorem",
+        "kind": "Theorem",
+        "label": "Remainder Theorem",
+        "label_zh": "餘式定理",
+        "summary": "The remainder of f(x) divided by (x-a) is f(a).",
+        "unit": "More about Polynomials",
+        "stage": "senior",
+        "in_question": true,
+        "weight": 0.65,
+        "confidence": 1.0
+      },
+      {
+        "id": "kn-polynomial-division",
+        "kind": "Skill",
+        "label": "Polynomial Division",
+        "label_zh": "多項式除法",
+        "summary": "Divide a polynomial by a linear or polynomial divisor.",
+        "unit": "More about Polynomials",
+        "stage": "senior",
+        "in_question": true,
+        "weight": 0.35,
+        "confidence": 1.0
+      }
+    ],
+    "edges": [
+      {
+        "source": "q-ft-1-remainder",
+        "target": "kn-remainder-theorem",
+        "type": "ASSESSES",
+        "in_question": true,
+        "weight": 0.65
+      },
+      {
+        "source": "q-ft-1-remainder",
+        "target": "kn-polynomial-division",
+        "type": "ASSESSES",
+        "in_question": true,
+        "weight": 0.35
+      },
+      {
+        "source": "kn-polynomial-division",
+        "target": "kn-remainder-theorem",
+        "type": "PREREQUISITE_OF",
+        "in_question": true
+      }
+    ],
+    "unresolved": [],
+    "meta": {
+      "accepted": 2,
+      "unresolved": 0,
+      "warnings": [],
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "persisted": true,
+      "record_id": "rec-b83fe23006a84c579675d54df95ac3a5"
+    }
+  },
+  "accepted": [
+    {
+      "node_id": "kn-remainder-theorem",
+      "label": "Remainder Theorem",
+      "weight": 0.65,
+      "mode": "combined",
+      "confidence": 1.0,
+      "reason": "top Neo4j search match"
+    },
+    {
+      "node_id": "kn-polynomial-division",
+      "label": "Polynomial Division",
+      "weight": 0.35,
+      "mode": "combined",
+      "confidence": 1.0,
+      "reason": "top Neo4j search match"
+    }
+  ],
+  "unresolved": [],
+  "persisted": true,
+  "record_id": "rec-b83fe23006a84c579675d54df95ac3a5",
+  "record_persisted": true,
+  "learner_context": {
+    "student_id": "demo-student-1",
+    "skills": [],
+    "focus_skills": [],
+    "recent_records": [],
+    "total_records": 0,
+    "skill_count": 0
+  },
+  "error": null,
+  "warnings": [],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  }
+}

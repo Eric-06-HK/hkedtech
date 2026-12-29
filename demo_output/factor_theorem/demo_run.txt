@@ -1,0 +1,55 @@
+==============================================================================
+FACTOR THEOREM DEMO — question -> Neo4j knowledge points + learner records
+==============================================================================
+Mode: offline rehearsal (model reply scripted; Neo4j real)
+Cleared existing Neo4j learner records for demo-student-1.
+
+------------------------------------------------------------------------------
+[1/3] ft-1-remainder
+Q: Find the remainder when f(x) = x^3 - 2x^2 + 3x - 1 is divided by (x - 2).
+
+Accepted knowledge points (2):
+  [+] Remainder Theorem [Theorem] weight=0.65 confidence=1.00 (kn-remainder-theorem)
+  [+] Polynomial Division [Skill] weight=0.35 confidence=1.00 (kn-polynomial-division)
+Question graph edges: 3
+Prior learner records for demo-student-1: records=0 skills=0
+Neo4j persisted: True · learner record: rec-b83fe23006a84c579675d54df95ac3a5
+JSON: demo_output\factor_theorem\ft-1-remainder.json
+
+------------------------------------------------------------------------------
+[2/3] ft-2-factor
+Q: Show that (x - 1) is a factor of f(x) = x^3 - 3x^2 + 2x, and hence factorise f(x) completely.
+
+Accepted knowledge points (2):
+  [+] Factor Theorem [Theorem] weight=0.60 confidence=1.00 (kn-factor-theorem)
+  [+] Factorization [Skill] weight=0.40 confidence=1.00 (kn-factorization)
+Question graph edges: 3
+Prior learner records for demo-student-1: records=1 skills=2
+Neo4j persisted: True · learner record: rec-4b02f395027b4cdb9d44b7e9ae3e4c91
+JSON: demo_output\factor_theorem\ft-2-factor.json
+
+------------------------------------------------------------------------------
+[3/3] ft-3-cubic
+Q: Solve x^3 - 3x^2 - 4x + 12 = 0 by using the Factor Theorem and factorisation.
+
+Accepted knowledge points (3):
+  [+] Cubic Equation [Concept] weight=0.35 confidence=1.00 (kn-cubic-equation)
+  [+] Factor Theorem [Theorem] weight=0.35 confidence=1.00 (kn-factor-theorem)
+  [+] Factorization [Skill] weight=0.30 confidence=1.00 (kn-factorization)
+Question graph edges: 6
+Prior learner records for demo-student-1: records=2 skills=4
+  - already seen: Factor Theorem (seen=1, weight=0.60)
+  - already seen: Factorization (seen=1, weight=0.40)
+Neo4j persisted: True · learner record: rec-02e98ebf051a48b2a415825300fde365
+JSON: demo_output\factor_theorem\ft-3-cubic.json
+
+==============================================================================
+Neo4j Browser: http://127.0.0.1:7474
+Chapter graph:
+MATCH (ch:Chapter {id:'ch-a-s4-factor-theorem'})-[c:COVERS]->(n:KnowledgeNode)
+RETURN c.order, n.name_en, labels(n), c.role ORDER BY c.order
+
+Learner records (student = demo-student-1):
+MATCH (s:Student {id:'demo-student-1'})-[l:LEARNING]->(k:KnowledgeNode)
+RETURN k.name_en, l.questions_seen, l.total_weight, l.last_question_id
+ORDER BY l.questions_seen DESC, k.name_en

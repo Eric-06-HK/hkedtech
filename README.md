@@ -1,5 +1,37 @@
 # BACKEND
 
+## Knowledge graph demo — Factor Theorem chapter
+
+**MVP reading guide:** [`docs/HOW_TO_READ.md`](docs/HOW_TO_READ.md) — two flows
+(curriculum layer + question flow), two core files each, one database (Neo4j).
+
+Local Neo4j holds everything: the EDB mathematics main graph, the Factor Theorem
+appendix chapter, `:Question`/`:ASSESSES`, and the learner records
+(`(:Student)-[:LEARNING]->(:KnowledgeNode)` and `(:Record)-[:INCLUDES]->(:KnowledgeNode)`).
+There is no SQL database in this feature.
+
+```powershell
+scripts\neo4j\start.cmd
+python scripts\neo4j\seed.py --schema-only
+python scripts\neo4j\seed.py
+python -m local_develop_session_for_graphs.demo_factor_theorem --fresh
+```
+
+Without `OPENROUTER_API_KEY` the demo scripts model replies while Neo4j
+reads/writes (knowledge graph + learner records) are real. Add `--live` to use
+OpenRouter models.
+
+Curriculum-layer LangGraph dry run / validated write:
+
+```powershell
+python -m local_develop_session_for_graphs.manual_curriculum_layer --scope factor_theorem
+python -m local_develop_session_for_graphs.manual_curriculum_layer --scope factor_theorem --apply
+python -m local_develop_session_for_graphs.manual_curriculum_layer --scope all
+```
+
+See `docs/HOW_TO_READ.md` for the code map and `scripts/neo4j/README.md` for
+local Neo4j setup/queries.
+
 ## High level run down
 1. Ansible - For setting up EC2 box (lifting firewall, setting reverse proxy configs, installing docker, nginx...)
 2. Github Action - For on push deployment
